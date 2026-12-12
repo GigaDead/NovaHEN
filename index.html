@@ -1,0 +1,946 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090e">
+<meta name="description" content="ROOTX — An independent console homebrew ecosystem for the gaming community.">
+<title>ROOTX | Beyond the Console</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#08090e;
+  --surface:#11131c;
+  --surface2:#191c29;
+  --purple:#a855f7;
+  --blue:#467bff;
+  --cyan:#54dcff;
+  --text:#f8f9ff;
+  --muted:#9da4b8;
+  --line:rgba(255,255,255,.1);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
+
+.container {
+  width:min(1180px,90%);
+  margin:auto;
+}
+
+.topbar {
+  background:#f5f5f5;
+  color:#111;
+  padding:7px 5%;
+  text-align:right;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(8,9,14,.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav {
+  width:min(1250px,92%);
+  margin:auto;
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.logo span {color:var(--purple)}
+
+.navlinks {
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+.navlinks a {
+  color:#d0d2dc;
+  font-size:13px;
+  transition:.2s;
+}
+
+.navlinks a:hover {color:white}
+
+.nav-actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.menu-btn {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:25px;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:13px 21px;
+  border-radius:30px;
+  font-weight:700;
+  font-size:13px;
+  border:1px solid transparent;
+  transition:.25s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  filter:brightness(1.15);
+}
+
+.btn-primary {
+  background:linear-gradient(110deg,#8537e8,#526bff);
+  color:white;
+}
+
+.btn-outline {
+  border-color:rgba(255,255,255,.4);
+  color:white;
+  background:transparent;
+}
+
+.hero {
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 75% 45%,rgba(99,54,210,.36),transparent 40%),
+    radial-gradient(ellipse at 90% 80%,rgba(37,105,220,.25),transparent 35%),
+    linear-gradient(115deg,#10101c,#090b15 65%,#141026);
+}
+
+.hero:after {
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  border:1px solid rgba(168,85,247,.18);
+  right:-90px;
+  top:80px;
+  box-shadow:0 0 100px rgba(168,85,247,.12),
+  inset 0 0 100px rgba(168,85,247,.08);
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:720px;
+  padding:100px 0;
+}
+
+.eyebrow {
+  color:#c69aff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font-size:clamp(48px,8vw,91px);
+  line-height:.99;
+  letter-spacing:-5px;
+  margin:23px 0;
+}
+
+.gradient-text {
+  background:linear-gradient(100deg,#c28aff,#6d9aff,#58e1ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  color:#b8bdd0;
+  font-size:16px;
+  line-height:1.8;
+  max-width:560px;
+}
+
+.hero-buttons {
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+.hero-orb {
+  position:absolute;
+  right:10%;
+  top:50%;
+  transform:translateY(-50%);
+  width:340px;
+  height:340px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#a855f7,#4135a0 40%,#10172f 75%);
+  opacity:.55;
+  filter:blur(1px);
+  box-shadow:0 0 100px #7137d455;
+}
+
+.hero-orb:before {
+  content:"";
+  position:absolute;
+  inset:-40px;
+  border:1px solid #b58aff55;
+  border-radius:50%;
+  animation:spin 22s linear infinite;
+}
+
+.hero-orb:after {
+  content:"";
+  position:absolute;
+  inset:30px;
+  border:1px solid #73baff66;
+  border-radius:50%;
+}
+
+@keyframes spin {to{transform:rotate(360deg)}}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:#0c0e16;
+}
+
+.stat {
+  padding:28px 15px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  font-size:24px;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+section {padding:95px 0}
+
+.section-head {
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 45px;
+}
+
+.section-head h2 {
+  font-size:clamp(29px,5vw,45px);
+  margin:12px 0;
+  letter-spacing:-1.5px;
+}
+
+.section-head p {
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+}
+
+.platforms {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.platform {
+  min-height:320px;
+  padding:30px;
+  border-radius:18px;
+  border:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  background:linear-gradient(135deg,#171c34,#10111c);
+}
+
+.platform.ps4 {
+  background:
+    radial-gradient(circle at 80% 20%,#3858bd66,transparent 45%),
+    linear-gradient(135deg,#11172c,#10101a);
+}
+
+.platform.ps5 {
+  background:
+    radial-gradient(circle at 80% 20%,#9347dc66,transparent 45%),
+    linear-gradient(135deg,#21142f,#10101a);
+}
+
+.platform .number {
+  position:absolute;
+  right:22px;
+  top:0;
+  font-size:150px;
+  font-weight:900;
+  color:#ffffff0b;
+  line-height:1.2;
+}
+
+.platform h3 {
+  font-size:31px;
+  margin:13px 0 8px;
+}
+
+.platform p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  max-width:400px;
+}
+
+.platform .btn {align-self:flex-start;margin-top:20px}
+
+.features {
+  background:#0c0e16;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.feature {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:26px;
+  transition:.3s;
+}
+
+.feature:hover {
+  transform:translateY(-6px);
+  border-color:#a855f766;
+}
+
+.feature-icon {
+  font-size:27px;
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:linear-gradient(135deg,#8d40d633,#426cff33);
+}
+
+.feature h3 {margin:19px 0 9px;font-size:18px}
+.feature p {font-size:13px;color:var(--muted);line-height:1.8}
+
+.showcase {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+
+.showcase-visual {
+  min-height:370px;
+  border-radius:20px;
+  background:
+    radial-gradient(circle at 50% 50%,#8e4ce666,transparent 48%),
+    linear-gradient(135deg,#17162b,#10131f);
+  border:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.mock-window {
+  width:80%;
+  background:#10131f;
+  border:1px solid #ffffff25;
+  border-radius:12px;
+  padding:15px;
+  box-shadow:0 20px 70px #0008;
+  transform:rotate(-4deg);
+}
+
+.mock-top {
+  display:flex;
+  gap:5px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+
+.dot {width:7px;height:7px;border-radius:50%;background:#9b5bfa}
+
+.mock-blocks {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-top:15px;
+}
+
+.mock-block {
+  height:75px;
+  border-radius:7px;
+  background:linear-gradient(135deg,#5c3b9b,#233d73);
+}
+
+.showcase-text h2 {
+  font-size:38px;
+  line-height:1.15;
+  margin:15px 0;
+}
+
+.showcase-text p {
+  color:var(--muted);
+  line-height:1.9;
+  font-size:14px;
+}
+
+.showcase-text .btn {margin-top:22px}
+
+.roadmap {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.road-card {
+  border:1px solid var(--line);
+  background:var(--surface);
+  padding:23px;
+  border-radius:14px;
+}
+
+.road-card small {
+  color:#bb8bff;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.road-card h3 {margin:14px 0 8px}
+.road-card p {font-size:13px;color:var(--muted);line-height:1.8}
+
+.release {
+  text-align:center;
+  padding:75px 25px;
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 50% 100%,#6737bd55,transparent 60%),
+    linear-gradient(130deg,#17172a,#101322);
+  border:1px solid #49356b;
+}
+
+.release h2 {
+  font-size:clamp(30px,5vw,48px);
+  margin:13px 0;
+}
+
+.release p {
+  color:var(--muted);
+  max-width:570px;
+  margin:0 auto;
+  line-height:1.8;
+  font-size:14px;
+}
+
+.release .btn {margin-top:24px}
+
+footer {
+  background:#080a10;
+  border-top:1px solid var(--line);
+  padding:55px 0 25px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:30px;
+}
+
+.footer-grid p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  max-width:360px;
+  margin-top:12px;
+}
+
+.footer-grid h4 {margin-bottom:15px}
+.footer-grid a {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  margin:10px 0;
+}
+.footer-grid a:hover {color:white}
+
+.copyright {
+  margin-top:40px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  color:#73798b;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,100px);
+  background:#222638;
+  color:white;
+  padding:13px 20px;
+  border-radius:10px;
+  font-size:13px;
+  transition:.3s;
+  z-index:300;
+}
+.toast.show {transform:translate(-50%,0)}
+
+@media(max-width:850px) {
+  .navlinks {
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    width:100%;
+    background:#10131e;
+    padding:25px;
+    flex-direction:column;
+    align-items:flex-start;
+    border-bottom:1px solid var(--line);
+  }
+  .navlinks.open {display:flex}
+  .menu-btn {display:block}
+  .nav-actions .btn {display:none}
+  .hero-orb {right:-180px;opacity:.3}
+  .feature-grid {grid-template-columns:repeat(2,1fr)}
+  .showcase {grid-template-columns:1fr}
+  .roadmap {grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:560px) {
+  .hero {min-height:570px}
+  .hero h1 {letter-spacing:-2px}
+  .stats {grid-template-columns:1fr}
+  .stat {padding:16px;border-bottom:1px solid var(--line)}
+  .platforms,.feature-grid,.roadmap {grid-template-columns:1fr}
+  section {padding:65px 0}
+  .platform {min-height:280px}
+  .footer-grid {grid-template-columns:1fr}
+  .showcase-visual {min-height:270px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+ INDEPENDENT COMMUNITY PROJECT
+</div>
+
+<header>
+ <div class="nav">
+  <a href="#home" class="logo">ROOT<span>X</span></a>
+
+  <nav class="navlinks" id="navlinks">
+   <a href="#home">Home</a>
+   <a href="#platforms">Platforms</a>
+   <a href="#features">Features</a>
+   <a href="#showcase">Discover</a>
+   <a href="#roadmap">Roadmap</a>
+  </nav>
+
+  <div class="nav-actions">
+   <a class="btn btn-primary" href="#community">Explore ROOTX</a>
+   <button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
+  </div>
+ </div>
+</header>
+
+<!-- HERO -->
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-orb"></div>
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">THE NEXT GENERATION OF HOMEBREW</div>
+
+   <h1>
+    Beyond the<br>
+    <span class="gradient-text">Console.</span>
+   </h1>
+
+   <p>
+    Meet ROOTX. An independent community-driven
+    console management ecosystem designed to explore
+    new possibilities for PlayStation homebrew.
+   </p>
+
+   <div class="hero-buttons">
+    <a href="#features" class="btn btn-primary">Discover ROOTX →</a>
+    <a href="#platforms" class="btn btn-outline">Explore platforms</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- STATS -->
+
+<div class="stats">
+ <div class="stat">
+  <strong>ROOTX</strong>
+  <span>Independent project</span>
+ </div>
+ <div class="stat">
+  <strong>PS4 + PS5</strong>
+  <span>Target platforms</span>
+ </div>
+ <div class="stat">
+  <strong>Community</strong>
+  <span>Built for everyone</span>
+ </div>
+</div>
+
+<!-- PLATFORMS -->
+
+<section id="platforms">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">PLATFORM ECOSYSTEM</div>
+   <h2>One vision. Two platforms.</h2>
+   <p>
+    ROOTX aims to explore separate compatibility
+    paths for the PlayStation 4 and PlayStation 5.
+   </p>
+  </div>
+
+  <div class="platforms">
+
+   <article class="platform ps4">
+    <div class="number">04</div>
+    <div class="eyebrow">CLASSIC GENERATION</div>
+    <h3>PlayStation 4</h3>
+    <p>
+     Explore the possibilities of community-driven
+     management tools for compatible PS4 environments.
+    </p>
+    <a href="#roadmap" class="btn btn-outline">Explore development →</a>
+   </article>
+
+   <article class="platform ps5">
+    <div class="number">05</div>
+    <div class="eyebrow">NEXT GENERATION</div>
+    <h3>PlayStation 5</h3>
+    <p>
+     A future-facing compatibility path focused on
+     research, development and supported environments.
+    </p>
+    <a href="#roadmap" class="btn btn-outline">Explore development →</a>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">THE ROOTX EXPERIENCE</div>
+   <h2>Designed around your console.</h2>
+   <p>
+    A collection of ideas for a modern and extensible
+    console management experience.
+   </p>
+  </div>
+
+  <div class="feature-grid">
+
+   <article class="feature">
+    <div class="feature-icon">🎮</div>
+    <h3>Game Library</h3>
+    <p>
+     Organize game collections, browse titles
+     and build a personalized library.
+    </p>
+   </article>
+
+   <article class="feature">
+    <div class="feature-icon">📂</div>
+    <h3>File Explorer</h3>
+    <p>
+     A planned file-management experience
+     for supported and accessible environments.
+    </p>
+   </article>
+
+   <article class="feature">
+    <div class="feature-icon">💾</div>
+    <h3>Storage Tools</h3>
+    <p>
+     Explore storage information, usage
+     and organization utilities.
+    </p>
+   </article>
+
+   <article class="feature">
+    <div class="feature-icon">🧩</div>
+    <h3>Homebrew Hub</h3>
+    <p>
+     A future directory for discovering and
+     organizing compatible community tools.
+    </p>
+   </article>
+
+   <article class="feature">
+    <div class="feature-icon">⚡</div>
+    <h3>Performance</h3>
+    <p>
+     A lightweight interface designed
+     with responsiveness in mind.
+    </p>
+   </article>
+
+   <article class="feature">
+    <div class="feature-icon">🎨</div>
+    <h3>Customization</h3>
+    <p>
+     A flexible visual experience with
+     themes and personalization options.
+    </p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- SHOWCASE -->
+
+<section id="showcase">
+ <div class="container">
+  <div class="showcase">
+
+   <div class="showcase-visual">
+    <div class="mock-window">
+     <div class="mock-top">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+     </div>
+     <div class="eyebrow">ROOTX INTERFACE CONCEPT</div>
+     <h3 style="margin-top:15px">Your workspace.</h3>
+     <p class="muted" style="font-size:11px;margin-top:5px">
+      A new way to explore console utilities.
+     </p>
+     <div class="mock-blocks">
+      <div class="mock-block"></div>
+      <div class="mock-block"></div>
+      <div class="mock-block"></div>
+     </div>
+    </div>
+   </div>
+
+   <div class="showcase-text">
+    <div class="eyebrow">A NEW EXPERIENCE</div>
+    <h2>Everything starts with a better interface.</h2>
+    <p>
+     ROOTX is being designed with a clean,
+     modern and intuitive experience in mind.
+     From game collections to future console
+     utilities, everything belongs in one place.
+    </p>
+    <a href="#roadmap" class="btn btn-primary">View the roadmap →</a>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- ROADMAP -->
+
+<section id="roadmap" style="background:#0c0e16">
+ <div class="container">
+
+  <div class="section-head">
+   <div class="eyebrow">DEVELOPMENT</div>
+   <h2>The journey starts here.</h2>
+   <p>
+    Follow the development of ROOTX as the project grows.
+   </p>
+  </div>
+
+  <div class="roadmap">
+
+   <article class="road-card">
+    <small>PHASE 01</small>
+    <h3>Foundation</h3>
+    <p>
+     Website, identity, dashboard concept
+     and core interface development.
+    </p>
+   </article>
+
+   <article class="road-card">
+    <small>PHASE 02</small>
+    <h3>Core Tools</h3>
+    <p>
+     Game library, local file tools,
+     storage planning and customization.
+    </p>
+   </article>
+
+   <article class="road-card">
+    <small>PHASE 03</small>
+    <h3>Console Research</h3>
+    <p>
+     Investigate separate PS4 and PS5
+     integration requirements and compatibility.
+    </p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- COMMUNITY -->
+
+<section id="community">
+ <div class="container">
+  <div class="release">
+   <div class="eyebrow">WELCOME TO THE COMMUNITY</div>
+   <h2>Be part of what's next.</h2>
+   <p>
+    ROOTX is an independent project built around
+    experimentation, open development and the
+    homebrew community.
+   </p>
+   <a class="btn btn-primary"
+      href="https://github.com/"
+      target="_blank" rel="noopener">
+     Visit GitHub →
+   </a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+ <div class="container">
+
+  <div class="footer-grid">
+
+   <div>
+    <a href="#home" class="logo">ROOT<span>X</span></a>
+    <p>
+     An independent community-driven console
+     management and homebrew project.
+     Built with curiosity. Designed for possibilities.
+    </p>
+   </div>
+
+   <div>
+    <h4>Explore</h4>
+    <a href="#platforms">Platforms</a>
+    <a href="#features">Features</a>
+    <a href="#showcase">Discover</a>
+    <a href="#roadmap">Roadmap</a>
+   </div>
+
+   <div>
+    <h4>Community</h4>
+    <a href="https://github.com/" target="_blank">GitHub</a>
+    <a href="#community">About ROOTX</a>
+   </div>
+
+  </div>
+
+  <div class="copyright">
+   © 2026 ROOTX Community Project. All rights reserved.
+   <br><br>
+   ROOTX is an independent project and is not affiliated
+   with, endorsed by, or sponsored by Sony Interactive
+   Entertainment. PlayStation, PS4 and PS5 are trademarks
+   of their respective owner.
+  </div>
+
+ </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function toggleMenu() {
+ document.getElementById('navlinks').classList.toggle('open');
+}
+
+document.querySelectorAll('#navlinks a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  document.getElementById('navlinks').classList.remove('open');
+ });
+});
+
+function showToast(message) {
+ const toast=document.getElementById('toast');
+ toast.textContent=message;
+ toast.classList.add('show');
+ setTimeout(()=>toast.classList.remove('show'),2500);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+ link.addEventListener('click',()=>{
+  const target=document.querySelector(link.getAttribute('href'));
+  if(target) {
+   showToast('Welcome to ROOTX');
+  }
+});
+});
+</script>
+
+</body>
+  </html>
+  
