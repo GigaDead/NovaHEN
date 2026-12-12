@@ -4,379 +4,966 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090914">
-<title>NovaHEN — Console Homebrew Hub</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080b18">
+<title>NovaHEN — Homebrew Dashboard</title>
 
 <style>
 :root {
-  --bg:#090914;
-  --panel:#111121;
-  --panel2:#17172a;
-  --purple:#8b5cf6;
-  --blue:#38bdf8;
-  --text:#f7f5ff;
-  --muted:#9292ad;
-  --border:rgba(255,255,255,.09);
+  --bg:#080b18;
+  --surface:#11182b;
+  --surface2:#19233b;
+  --text:#f4f7ff;
+  --muted:#8e9bb7;
+  --blue:#3988ff;
+  --purple:#965bff;
+  --border:#283653;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,Arial,sans-serif;min-height:100vh;
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
-button,input{font:inherit}
-button{cursor:pointer}
-.layout{display:flex;min-height:100vh}
-.sidebar{
-  width:245px;position:fixed;inset:0 auto 0 0;
-  background:#0c0c19;border-right:1px solid var(--border);
-  padding:26px 17px;z-index:5;
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
 }
-.brand{display:flex;align-items:center;gap:11px;margin:0 0 42px 8px}
-.logo{
-  width:39px;height:39px;border-radius:13px;
-  display:grid;place-items:center;font-weight:900;font-size:20px;
-  background:linear-gradient(135deg,#a855f7,#2563eb);
-  box-shadow:0 0 25px #7c3aed55;
+
+button,input {
+  font:inherit;
 }
-.brand h2{font-size:20px;letter-spacing:2px;margin:0}
-.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}
-.nav-label{font-size:10px;color:#666681;letter-spacing:2px;margin:25px 10px 12px}
-.nav button{
-  width:100%;border:0;background:transparent;color:var(--muted);
-  padding:13px 12px;border-radius:10px;text-align:left;
-  margin:3px 0;display:flex;gap:12px;align-items:center;
+
+button {
+  cursor:pointer;
+  color:inherit;
+}
+
+.app {
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width:245px;
+  background:#0c1120;
+  border-right:1px solid var(--border);
+  padding:26px 16px;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:10;
+}
+
+.logo {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin:5px 12px 40px;
+}
+
+.logo span {
+  color:var(--blue);
+}
+
+.nav-label {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  margin:25px 12px 12px;
+}
+
+.nav button {
+  width:100%;
+  background:transparent;
+  border:0;
+  color:var(--muted);
+  text-align:left;
+  padding:14px 13px;
+  border-radius:10px;
+  margin:3px 0;
+  font-size:14px;
   transition:.2s;
 }
-.nav button:hover,.nav button.active{background:#24203c;color:white}
-.nav button.active{box-shadow:inset 3px 0 var(--purple)}
-.sidebar-bottom{position:absolute;bottom:25px;left:22px;right:22px}
-.version{border:1px solid var(--border);padding:13px;border-radius:12px;color:var(--muted);font-size:11px}
-.version strong{color:#c4a5fd}
-main{margin-left:245px;width:calc(100% - 245px);padding:28px 4.5% 60px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:35px}
-.mobile-brand{display:none;font-weight:900;letter-spacing:2px}
-.search{
-  background:var(--panel);border:1px solid var(--border);color:white;
-  padding:12px 16px;border-radius:12px;width:min(320px,55%);
+
+.nav button:hover,
+.nav button.active {
+  background:linear-gradient(100deg,#17376b,#29204c);
+  color:white;
+}
+
+.sidebar-bottom {
+  position:absolute;
+  bottom:25px;
+  left:20px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* MAIN */
+
+.main {
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:28px 38px;
+}
+
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:35px;
+}
+
+.search {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 16px;
+  color:white;
+  width:min(350px,65%);
   outline:none;
 }
-.search:focus{border-color:var(--purple)}
-.top-right{display:flex;align-items:center;gap:12px}
-.platform{
-  background:var(--panel);border:1px solid var(--border);
-  color:white;padding:11px 14px;border-radius:10px;
+
+.search:focus {
+  border-color:var(--blue);
 }
-.avatar{
-  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(135deg,#8b5cf6,#2563eb);font-weight:800;
+
+.profile {
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  font-weight:bold;
 }
-.page{display:none;animation:fade .3s ease}
-.page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.eyebrow{color:#b69aff;font-size:11px;font-weight:800;letter-spacing:3px}
-h1{font-size:clamp(32px,5vw,57px);line-height:1.08;letter-spacing:-2px;margin:14px 0}
-.gradient{background:linear-gradient(90deg,#c084fc,#60a5fa);color:transparent;background-clip:text}
-.sub{color:var(--muted);line-height:1.7;max-width:570px;font-size:14px}
-.hero{
-  min-height:330px;border:1px solid var(--border);border-radius:23px;
-  padding:42px;position:relative;overflow:hidden;
-  background:radial-gradient(ellipse at 85% 20%,#7137bd55,transparent 42%),
-  radial-gradient(ellipse at 70% 100%,#07598555,transparent 42%),
-  linear-gradient(120deg,#17132b,#101020 65%);
+
+.page {
+  display:none;
+  animation:appear .3s ease;
 }
-.hero:after{
-  content:"X";position:absolute;right:8%;top:5%;font-size:270px;
-  font-weight:900;color:#ffffff08;pointer-events:none;
+
+.page.active {
+  display:block;
 }
-.hero-content{position:relative;z-index:1;max-width:600px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn{
-  border:0;border-radius:10px;padding:13px 19px;
-  font-weight:700;color:white;background:linear-gradient(100deg,#8b5cf6,#5865e8);
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
 }
-.btn.secondary{background:#ffffff0c;border:1px solid var(--border)}
-.btn:hover{filter:brightness(1.2);transform:translateY(-1px)}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:38px 0 17px}
-.section-head h2{font-size:19px;margin:0}
-.section-head span{font-size:11px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
-.stat,.card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:16px;padding:19px;
+
+/* HERO */
+
+.hero {
+  min-height:280px;
+  padding:40px;
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 85% 20%,#6045b9 0,transparent 35%),
+    linear-gradient(120deg,#102e63,#15172d 75%);
+  border:1px solid #354b80;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:30px;
 }
-.stat small{color:var(--muted);font-size:11px}
-.stat strong{display:block;font-size:25px;margin-top:9px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card{transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#8b5cf677}
-.card-icon{
-  height:115px;border-radius:12px;display:grid;place-items:center;
-  font-size:43px;margin-bottom:15px;
-  background:radial-gradient(circle at 50% 40%,#6d3fa966,#24213b);
+
+.hero:after {
+  content:"N";
+  position:absolute;
+  right:50px;
+  top:5px;
+  font-size:240px;
+  font-weight:900;
+  color:#ffffff0b;
 }
-.card h3{margin:0 0 8px;font-size:15px}
-.card p{font-size:12px;color:var(--muted);line-height:1.6}
-.tag{font-size:10px;color:#c4b5fd;background:#8b5cf622;padding:6px 9px;border-radius:20px;display:inline-block}
-.notice{
-  margin-top:25px;padding:15px 17px;border:1px solid #8b5cf644;
-  background:#8b5cf610;border-radius:12px;color:#c4b5fd;
-  font-size:12px;line-height:1.6;
+
+.eyebrow {
+  color:#87baff;
+  font-size:11px;
+  letter-spacing:3px;
+  margin-bottom:16px;
 }
-.platform-cards{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.platform-card{
-  padding:25px;border-radius:16px;border:1px solid var(--border);
-  background:linear-gradient(135deg,#1c1730,#111121);
-  cursor:pointer;text-align:left;color:white;
+
+.hero h1 {
+  font-size:clamp(35px,6vw,60px);
+  margin-bottom:12px;
+  position:relative;
+  z-index:1;
 }
-.platform-card.selected{border-color:var(--purple);box-shadow:0 0 22px #8b5cf622}
-.platform-card h3{font-size:25px;margin:10px 0}
-.platform-card p{font-size:12px;color:var(--muted)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.setting{padding:17px 0;border-bottom:1px solid var(--border)}
-.setting strong{font-size:13px}
-.setting p{font-size:11px;color:var(--muted);margin-bottom:0}
-footer{border-top:1px solid var(--border);margin-top:55px;padding-top:20px;color:#77778f;font-size:11px}
-.empty{padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
-@media(max-width:900px){
-  .sidebar{width:205px}main{margin-left:205px;width:calc(100% - 205px)}
-  .cards{grid-template-columns:repeat(2,1fr)}
+
+.gradient {
+  background:linear-gradient(90deg,#65aaff,#bd85ff);
+  -webkit-background-clip:text;
+  color:transparent;
 }
-@media(max-width:650px){
-  .sidebar{width:100%;height:auto;position:sticky;top:0;bottom:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--border)}
-  .brand{margin:0 0 9px 5px}.brand h2{font-size:16px}
-  .sidebar-bottom,.nav-label{display:none}
-  .nav{display:flex;overflow-x:auto;gap:5px}
-  .nav button{white-space:nowrap;width:auto;margin:0;padding:10px;font-size:11px}
-  main{margin:0;width:100%;padding:20px 15px 40px}
-  .topbar{margin-bottom:22px}
-  .mobile-brand{display:none}
-  .search{width:100%;min-width:0}
-  .top-right{gap:7px}
-  .platform{padding:10px;font-size:11px}
-  .avatar{display:none}
-  .hero{padding:26px 21px;min-height:320px}
-  .hero:after{font-size:180px;right:-5%}
-  .stats{gap:8px}.stat{padding:13px}.stat strong{font-size:19px}
-  .cards{grid-template-columns:1fr 1fr;gap:10px}
-  .card{padding:12px}.card-icon{height:85px}
-  .platform-cards{grid-template-columns:1fr}
+
+.hero p {
+  color:#c0cee9;
+  max-width:480px;
+  line-height:1.6;
+  margin-bottom:22px;
+  position:relative;
+  z-index:1;
+}
+
+.primary {
+  background:linear-gradient(100deg,var(--blue),var(--purple));
+  border:0;
+  padding:13px 22px;
+  border-radius:9px;
+  font-weight:bold;
+  width:max-content;
+  position:relative;
+  z-index:1;
+}
+
+.primary:hover {
+  filter:brightness(1.2);
+}
+
+/* CARDS */
+
+.section-title {
+  font-size:20px;
+  margin:30px 0 17px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+
+.card {
+  background:linear-gradient(145deg,var(--surface2),var(--surface));
+  border:1px solid var(--border);
+  padding:22px;
+  border-radius:15px;
+  transition:.25s;
+  min-width:0;
+}
+
+.card:hover {
+  transform:translateY(-4px);
+  border-color:var(--blue);
+}
+
+.card-icon {
+  font-size:29px;
+  margin-bottom:16px;
+}
+
+.card h3 {
+  font-size:16px;
+  margin-bottom:9px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.card a {
+  display:inline-block;
+  margin-top:16px;
+  color:#82b8ff;
+  font-size:13px;
+  text-decoration:none;
+}
+
+.card a:hover {
+  text-decoration:underline;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.stat {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+}
+
+.stat strong {
+  display:block;
+  font-size:25px;
+  margin:9px 0;
+}
+
+.stat small {
+  color:var(--muted);
+}
+
+/* PAGE HEADERS */
+
+.page-header {
+  margin:25px 0;
+}
+
+.page-header h1 {
+  font-size:36px;
+  margin-bottom:12px;
+}
+
+.page-header p {
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.tag {
+  display:inline-block;
+  background:#203c69;
+  color:#9dc5ff;
+  padding:5px 9px;
+  border-radius:6px;
+  font-size:10px;
+  margin-top:12px;
+}
+
+.notice {
+  background:#19243a;
+  border-left:3px solid var(--blue);
+  border-radius:8px;
+  padding:15px;
+  margin:20px 0;
+  color:#b7c8e8;
+  font-size:13px;
+  line-height:1.6;
+}
+
+/* LIBRARY */
+
+.game-card {
+  overflow:hidden;
+  padding:0;
+}
+
+.game-cover {
+  min-height:120px;
+  display:grid;
+  place-items:center;
+  font-size:43px;
+  background:linear-gradient(135deg,#183b68,#4b287d);
+}
+
+.game-info {
+  padding:17px;
+}
+
+.game-info p {
+  margin-top:8px;
+}
+
+/* SETTINGS */
+
+.setting {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:18px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.setting p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+select {
+  background:var(--surface2);
+  color:white;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px;
+}
+
+.secondary {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 15px;
+}
+
+.empty {
+  color:var(--muted);
+  padding:25px;
+  text-align:center;
+}
+
+/* MOBILE */
+
+.mobile-menu {
+  display:none;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  padding:10px 13px;
+  border-radius:9px;
+}
+
+footer {
+  color:var(--muted);
+  text-align:center;
+  padding:35px 0 15px;
+  font-size:11px;
+}
+
+body.light {
+  --bg:#edf2fa;
+  --surface:#ffffff;
+  --surface2:#e2eafa;
+  --text:#111a2c;
+  --muted:#64718a;
+  --border:#ccd6e7;
+}
+
+body.light .sidebar {
+  background:#f5f7fc;
+}
+
+body.light .search {
+  color:#111a2c;
+}
+
+@media(max-width:950px) {
+  .sidebar {
+    width:205px;
+  }
+  .main {
+    margin-left:205px;
+    width:calc(100% - 205px);
+    padding:22px;
+  }
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:650px) {
+  .sidebar {
+    display:none;
+    width:260px;
+    box-shadow:10px 0 40px #0008;
+  }
+  .sidebar.open {
+    display:block;
+  }
+  .main {
+    margin:0;
+    width:100%;
+    padding:17px;
+  }
+  .mobile-menu {
+    display:block;
+  }
+  .grid {
+    grid-template-columns:1fr;
+  }
+  .stats {
+    grid-template-columns:1fr;
+  }
+  .hero {
+    padding:26px;
+    min-height:250px;
+  }
+  .hero:after {
+    right:5px;
+    font-size:150px;
+  }
+  .page-header h1 {
+    font-size:29px;
+  }
 }
 </style>
 </head>
 
 <body>
-<div class="layout">
-<aside class="sidebar">
-  <div class="brand">
-    <div class="logo">R</div>
-    <div><h2>NovaHEN</h2><small>HOMEbrew HUB</small></div>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">NOVA<span>HEN</span></div>
+
+  <div class="nav">
+    <div class="nav-label">WORKSPACE</div>
+    <button class="active" data-page="dashboard">⌂ &nbsp; Overview</button>
+    <button data-page="library">▣ &nbsp; Game Library</button>
+    <button data-page="homebrew">◈ &nbsp; Homebrew Hub</button>
+    <button data-page="payloads">⚡ &nbsp; Payload Manager</button>
+
+    <div class="nav-label">PLATFORMS</div>
+    <button data-page="ps4">🎮 &nbsp; PlayStation 4</button>
+    <button data-page="ps5">🎮 &nbsp; PlayStation 5</button>
+
+    <div class="nav-label">PREFERENCES</div>
+    <button data-page="settings">⚙ &nbsp; Settings</button>
   </div>
 
-  <div class="nav-label">WORKSPACE</div>
-  <nav class="nav">
-    <button class="active" data-page="home">⌂ &nbsp; Overview</button>
-    <button data-page="library">▦ &nbsp; Library</button>
-    <button data-page="homebrew">◈ &nbsp; Homebrew</button>
-    <button data-page="platforms">▣ &nbsp; Platforms</button>
-    <button data-page="settings">⚙ &nbsp; Settings</button>
-  </nav>
-
   <div class="sidebar-bottom">
-    <div class="version">NovaHEN <strong>V0.2</strong><br><br>Community project · Prototype</div>
+    NOVAHEN V0.2.0<br>
+    Independent community project
   </div>
 </aside>
 
-<main>
-  <div class="topbar">
-    <input class="search" id="search" placeholder="⌕  Search NovaHEN..." oninput="searchItems()">
-    <div class="top-right">
-      <select class="platform" id="platformSelect" onchange="changePlatform(this.value)">
-        <option value="PS4">PS4</option>
-        <option value="PS5">PS5</option>
-      </select>
-      <div class="avatar">R</div>
-    </div>
-  </div>
+<main class="main">
 
-  <section class="page active" id="home">
+  <header class="topbar">
+    <button class="mobile-menu" id="menuButton">☰</button>
+    <input class="search" id="search"
+      placeholder="Search NovaHEN...">
+    <div class="profile">N</div>
+  </header>
+
+  <!-- DASHBOARD -->
+
+  <section class="page active" id="dashboard">
+
     <div class="hero">
-      <div class="hero-content">
-        <div class="eyebrow">THE COMMUNITY HOMEbrew PROJECT</div>
-        <h1>YOUR CONSOLE.<br><span class="gradient">YOUR CONTROL.</span></h1>
-        <p class="sub">Discover the homebrew ecosystem, explore community projects, and keep your console knowledge in one place.</p>
-        <div class="actions">
-          <button class="btn" onclick="showPage('homebrew')">Explore Homebrew ↗</button>
-          <button class="btn secondary" onclick="showPage('platforms')">Explore Platforms</button>
-        </div>
-      </div>
+      <div class="eyebrow">HOME BREW ENVIRONMENT</div>
+      <h1>Welcome to <span class="gradient">NovaHEN.</span></h1>
+      <p>
+        Explore the homebrew ecosystem.
+        Your console community starts here.
+      </p>
+      <button class="primary" onclick="navigate('homebrew')">
+        Explore Homebrew →
+      </button>
     </div>
 
     <div class="stats">
-      <div class="stat"><small>PROJECT VERSION</small><strong>2.0</strong></div>
-      <div class="stat"><small>SUPPORTED PLATFORMS</small><strong>02</strong></div>
-      <div class="stat"><small>PROJECT STATUS</small><strong style="color:#c4b5fd">Preview</strong></div>
-    </div>
-
-    <div class="section-head"><h2>Explore NovaHEN</h2><span>DISCOVER</span></div>
-    <div class="cards">
-      <div class="card" onclick="showPage('library')">
-        <div class="card-icon">🎮</div><h3>Game Library</h3>
-        <p>Explore your personal game collection interface.</p><span class="tag">LIBRARY</span>
+      <div class="stat">
+        <small>PLATFORMS</small>
+        <strong>02</strong>
+        <small>PS4 & PS5</small>
       </div>
-      <div class="card" onclick="showPage('homebrew')">
-        <div class="card-icon">⚡</div><h3>Homebrew Hub</h3>
-        <p>Discover community-made console projects.</p><span class="tag">COMMUNITY</span>
+      <div class="stat">
+        <small>PROJECTS</small>
+        <strong id="projectCount">02</strong>
+        <small>Reference projects</small>
       </div>
-      <div class="card" onclick="showPage('platforms')">
-        <div class="card-icon">▣</div><h3>Platforms</h3>
-        <p>View the separate PS4 and PS5 project areas.</p><span class="tag">CONSOLES</span>
+      <div class="stat">
+        <small>VERSION</small>
+        <strong>0.2.0</strong>
+        <small>Development preview</small>
       </div>
     </div>
 
-    <div class="notice">⚠ Nova Hen is currently a website prototype. It does not connect to consoles, install packages, jailbreak devices, or launch games.</div>
+    <h2 class="section-title">Quick Access</h2>
+
+    <div class="grid">
+      <article class="card" onclick="navigate('library')">
+        <div class="card-icon">🎮</div>
+        <h3>Game Library</h3>
+        <p>Explore and organize your game collection.</p>
+      </article>
+
+      <article class="card" onclick="navigate('homebrew')">
+        <div class="card-icon">🛠️</div>
+        <h3>Homebrew Hub</h3>
+        <p>Discover community development projects.</p>
+      </article>
+
+      <article class="card" onclick="navigate('payloads')">
+        <div class="card-icon">⚡</div>
+        <h3>Payload Manager</h3>
+        <p>Browse payload project references.</p>
+      </article>
+    </div>
+
   </section>
+
+  <!-- LIBRARY -->
 
   <section class="page" id="library">
-    <div class="eyebrow">YOUR COLLECTION</div>
-    <h1>Game <span class="gradient">Library.</span></h1>
-    <p class="sub">Your personal collection dashboard. Add titles to this local demo list.</p>
-    <div class="actions">
-      <input class="search" id="newGame" placeholder="Enter a game title..." style="width:240px">
-      <button class="btn" onclick="addGame()">＋ Add game</button>
+
+    <div class="page-header">
+      <div class="eyebrow">YOUR COLLECTION</div>
+      <h1>Game Library.</h1>
+      <p>Your personal game collection.</p>
     </div>
-    <div class="section-head"><h2>Your games</h2><span id="gameCount">0 TITLES</span></div>
-    <div class="cards" id="gameList"></div>
+
+    <div class="notice">
+      This is a local demo library. It does not download or install games.
+    </div>
+
+    <div class="grid" id="gameList"></div>
+
   </section>
+
+  <!-- HOMEBREW -->
 
   <section class="page" id="homebrew">
-    <div class="eyebrow">COMMUNITY PROJECTS</div>
-    <h1>Homebrew <span class="gradient">Hub.</span></h1>
-    <p class="sub">A showcase for independent tools, open-source projects, and community resources.</p>
-    <div class="section-head"><h2>Featured categories</h2><span>DISCOVER</span></div>
-    <div class="cards">
-      <div class="card"><div class="card-icon">🛠️</div><h3>Utilities</h3><p>Community tools and useful console utilities.</p><span class="tag">TOOLS</span></div>
-      <div class="card"><div class="card-icon">🎨</div><h3>Customization</h3><p>Explore themes, interface ideas, and visual projects.</p><span class="tag">DESIGN</span></div>
-      <div class="card"><div class="card-icon">📦</div><h3>Open Source</h3><p>Discover projects and their source repositories.</p><span class="tag">GITHUB</span></div>
+
+    <div class="page-header">
+      <div class="eyebrow">COMMUNITY PROJECTS</div>
+      <h1>Homebrew <span class="gradient">Hub.</span></h1>
+      <p>Explore tools and open-source development resources.</p>
     </div>
-    <div class="notice">These are showcase categories, not working downloads. No console software is installed by this website.</div>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="card-icon">⚡</div>
+        <h3>GoldHEN</h3>
+        <p>PS4 homebrew enabler project.</p>
+        <a href="https://github.com/GoldHEN/GoldHEN"
+           target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🛠️</div>
+        <h3>OpenOrbis</h3>
+        <p>Open-source PS4 development toolchain.</p>
+        <a href="https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain"
+           target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🌐</div>
+        <h3>PS4 Homebrew</h3>
+        <p>Explore community homebrew resources.</p>
+        <a href="https://github.com/topics/ps4-homebrew"
+           target="_blank" rel="noopener noreferrer">Explore ↗</a>
+      </article>
+
+    </div>
   </section>
 
-  <section class="page" id="platforms">
-    <div class="eyebrow">CONSOLE ECOSYSTEM</div>
-    <h1>Choose your <span class="gradient">platform.</span></h1>
-    <p class="sub">PS4 and PS5 are different platforms. NovaHEN keeps their project information separate.</p>
-    <div class="section-head"><h2>Available platforms</h2></div>
-    <div class="platform-cards">
-      <button class="platform-card" id="ps4" onclick="changePlatform('PS4')">
-        <div class="eyebrow">SONY CONSOLE</div><h3>PlayStation 4</h3>
-        <p>Explore the PS4 community project area.</p><span class="tag">PS4</span>
-      </button>
-      <button class="platform-card" id="ps5" onclick="changePlatform('PS5')">
-        <div class="eyebrow">SONY CONSOLE</div><h3>PlayStation 5</h3>
-        <p>Explore the PS5 community project area.</p><span class="tag">PS5</span>
-      </button>
+  <!-- PAYLOADS -->
+
+  <section class="page" id="payloads">
+
+    <div class="page-header">
+      <div class="eyebrow">NOVA TOOLS</div>
+      <h1>Payload <span class="gradient">Manager.</span></h1>
+      <p>Organize and explore homebrew payload references.</p>
     </div>
-    <div class="notice">Compatibility depends on console model, firmware, and the individual project. ROOTX does not currently verify compatibility.</div>
+
+    <div class="notice">
+      Catalog mode only. NovaHEN does not currently execute,
+      inject, download or install payloads.
+      Verify compatibility and source authenticity.
+    </div>
+
+    <div class="grid" id="payloadList"></div>
+
   </section>
+
+  <!-- PS4 -->
+
+  <section class="page" id="ps4">
+
+    <div class="page-header">
+      <div class="eyebrow">PLATFORM INFORMATION</div>
+      <h1>PlayStation 4.</h1>
+      <p>PS4 homebrew development resources.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-icon">⚡</div>
+        <h3>HEN Research</h3>
+        <p>Learn about homebrew enablers and firmware compatibility.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">💻</div>
+        <h3>Development</h3>
+        <p>Explore PS4 homebrew development.</p>
+        <a href="https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain"
+           target="_blank" rel="noopener noreferrer">OpenOrbis ↗</a>
+      </article>
+    </div>
+
+  </section>
+
+  <!-- PS5 -->
+
+  <section class="page" id="ps5">
+
+    <div class="page-header">
+      <div class="eyebrow">PLATFORM INFORMATION</div>
+      <h1>PlayStation 5.</h1>
+      <p>Explore PS5 development and homebrew research.</p>
+    </div>
+
+    <div class="notice">
+      PS5 features are informational only. No console
+      exploit or payload functionality is implemented.
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-icon">🎮</div>
+        <h3>PS5 Research</h3>
+        <p>Explore public community research.</p>
+        <a href="https://github.com/topics/ps5-homebrew"
+           target="_blank" rel="noopener noreferrer">Explore ↗</a>
+      </article>
+    </div>
+
+  </section>
+
+  <!-- SETTINGS -->
 
   <section class="page" id="settings">
-    <div class="eyebrow">PREFERENCES</div>
-    <h1>NovaHEN <span class="gradient">Settings.</span></h1>
-    <p class="sub">Manage this website prototype.</p>
-    <div class="card">
-      <div class="setting row"><div><strong>Website version</strong><p>ROOTX 2.0 Preview</p></div><span class="tag">LATEST</span></div>
-      <div class="setting row"><div><strong>Selected platform</strong><p id="selectedPlatform">PS4</p></div><span>▣</span></div>
-      <div class="setting row"><div><strong>Theme</strong><p>Dark gaming theme</p></div><span>🌙</span></div>
-      <div class="setting row"><div><strong>Game list</strong><p>Stored in this browser</p></div><button class="btn secondary" onclick="clearGames()">Clear</button></div>
+
+    <div class="page-header">
+      <div class="eyebrow">PREFERENCES</div>
+      <h1>Settings.</h1>
+      <p>Customize your NovaHEN experience.</p>
     </div>
-    <div class="notice">NovaHEN is an independent community project and is not affiliated with or endorsed by Sony Interactive Entertainment.</div>
+
+    <div class="card">
+
+      <div class="setting">
+        <div>
+          <h3>Appearance</h3>
+          <p>Choose your dashboard theme.</p>
+        </div>
+        <select id="theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <div>
+          <h3>Dashboard version</h3>
+          <p>Current development build.</p>
+        </div>
+        <span class="tag">V0.2.0</span>
+      </div>
+
+      <div class="setting">
+        <div>
+          <h3>Clear game collection</h3>
+          <p>Remove locally saved demo games.</p>
+        </div>
+        <button class="secondary" id="clearGames">Clear</button>
+      </div>
+
+      <div class="setting">
+        <div>
+          <h3>Project source</h3>
+          <p>View NovaHEN on GitHub.</p>
+        </div>
+        <a href="https://github.com/gigadead/NovaHEN"
+           target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+
+    </div>
+
   </section>
 
-  <footer>© 2026 NOVA HEN COMMUNITY PROJECT · INDEPENDENT & OPEN SOURCE</footer>
+  <footer>
+    NovaHEN V0.2.0 · Independent community project · Not affiliated with Sony
+  </footer>
+
 </main>
 </div>
 
 <script>
-function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelector(`[data-page="${id}"]`)?.classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll("[data-page]");
+
+function navigate(name) {
+  pages.forEach(page => {
+    page.classList.toggle("active", page.id === name);
+  });
+
+  navButtons.forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === name
+    );
+  });
+
+  document.getElementById("sidebar").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll('.nav button').forEach(btn=>{
-  btn.addEventListener('click',()=>showPage(btn.dataset.page));
+
+navButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    navigate(button.dataset.page);
+  });
 });
 
-let currentPlatform=localStorage.getItem('rootx-platform')||'PS4';
-document.getElementById('platformSelect').value=currentPlatform;
-function changePlatform(value){
-  currentPlatform=value;
-  localStorage.setItem('rootx-platform',value);
-  document.getElementById('platformSelect').value=value;
-  document.getElementById('selectedPlatform').textContent=value;
-  document.getElementById('ps4').classList.toggle('selected',value==='PS4');
-  document.getElementById('ps5').classList.toggle('selected',value==='PS5');
-}
-changePlatform(currentPlatform);
+document.getElementById("menuButton").onclick = () => {
+  document.getElementById("sidebar").classList.toggle("open");
+};
 
-let games=JSON.parse(localStorage.getItem('rootx-games')||'[]');
-function renderGames(){
-  const list=document.getElementById('gameList');
-  document.getElementById('gameCount').textContent=games.length+' TITLES';
-  list.innerHTML='';
-  if(!games.length){
-    list.innerHTML='<div class="empty">🎮<br><br>Your library is empty.<br>Add your first game above!</div>';
+/* GAME LIBRARY */
+
+const defaultGames = [
+  {name:"My First Game", platform:"PS4", icon:"🎮"},
+  {name:"Homebrew Collection", platform:"PS4", icon:"🕹️"},
+  {name:"Gaming Collection", platform:"PS5", icon:"🎯"}
+];
+
+function getGames() {
+  try {
+    return JSON.parse(localStorage.getItem("novaGames"))
+      || defaultGames;
+  } catch {
+    return defaultGames;
+  }
+}
+
+function renderGames(query="") {
+  const list = document.getElementById("gameList");
+  list.replaceChildren();
+
+  const games = getGames().filter(game =>
+    game.name.toLowerCase().includes(query.toLowerCase())
+  );
+
+  if (!games.length) {
+    list.innerHTML = '<p class="empty">No games found.</p>';
     return;
   }
-  games.forEach((game,index)=>{
-    const card=document.createElement('div');
-    card.className='card';
-    const icon=document.createElement('div');
-    icon.className='card-icon';
-    icon.textContent='🎮';
-    const title=document.createElement('h3');
-    title.textContent=game;
-    const desc=document.createElement('p');
-    desc.textContent='Personal collection entry';
-    const tag=document.createElement('span');
-    tag.className='tag';
-    tag.textContent='MY LIBRARY';
-    const remove=document.createElement('button');
-    remove.className='btn secondary';
-    remove.style.marginTop='12px';
-    remove.textContent='Remove';
-    remove.onclick=()=>{games.splice(index,1);saveGames()};
-    card.append(icon,title,desc,tag,remove);
-    list.appendChild(card);
+
+  games.forEach(game => {
+    const card = document.createElement("article");
+    card.className = "card game-card";
+
+    const cover = document.createElement("div");
+    cover.className = "game-cover";
+    cover.textContent = game.icon;
+
+    const info = document.createElement("div");
+    info.className = "game-info";
+
+    const title = document.createElement("h3");
+    title.textContent = game.name;
+
+    const platform = document.createElement("p");
+    platform.textContent = game.platform;
+
+    info.append(title, platform);
+    card.append(cover, info);
+    list.append(card);
   });
 }
-function addGame(){
-  const input=document.getElementById('newGame');
-  const value=input.value.trim();
-  if(!value)return alert('Enter a game title first!');
-  games.push(value);
-  input.value='';
-  saveGames();
-}
-function saveGames(){
-  localStorage.setItem('rootx-games',JSON.stringify(games));
-  renderGames();
-}
-function clearGames(){
-  if(confirm('Clear your entire demo game list?')){
-    games=[];
-    saveGames();
-  }
-}
-function searchItems(){
-  const query=document.getElementById('search').value.toLowerCase();
-  document.querySelectorAll('.card').forEach(card=>{
-    card.style.display=card.textContent.toLowerCase().includes(query)?'':'none';
-  });
-}
+
 renderGames();
+
+/* PAYLOAD CATALOG */
+
+const payloads = [
+  {
+    name:"GoldHEN",
+    platform:"PS4",
+    description:"PS4 homebrew enabler reference.",
+    url:"https://github.com/GoldHEN/GoldHEN"
+  },
+  {
+    name:"OpenOrbis Toolchain",
+    platform:"PS4",
+    description:"Open-source homebrew development tools.",
+    url:"https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain"
+  }
+];
+
+function renderPayloads() {
+  const list = document.getElementById("payloadList");
+  list.replaceChildren();
+
+  payloads.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const icon = document.createElement("div");
+    icon.className = "card-icon";
+    icon.textContent = "⚡";
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const description = document.createElement("p");
+    description.textContent = item.description;
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = item.platform + " • REFERENCE";
+
+    const link = document.createElement("a");
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "View source ↗";
+
+    card.append(icon,title,description,tag,link);
+    list.append(card);
+  });
+}
+
+renderPayloads();
+
+/* SEARCH */
+
+document.getElementById("search").addEventListener("input", event => {
+  const query = event.target.value.trim();
+
+  if (!query) return;
+
+  navigate("library");
+  renderGames(query);
+});
+
+navButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById("search").value = "";
+    renderGames();
+  });
+});
+
+/* THEME */
+
+const theme = document.getElementById("theme");
+
+theme.value = localStorage.getItem("novaTheme") || "dark";
+
+function applyTheme(value) {
+  document.body.classList.toggle("light",value === "light");
+}
+
+applyTheme(theme.value);
+
+theme.addEventListener("change", () => {
+  localStorage.setItem("novaTheme",theme.value);
+  applyTheme(theme.value);
+});
+
+/* CLEAR COLLECTION */
+
+document.getElementById("clearGames").onclick = () => {
+  if (confirm("Clear your local game collection?")) {
+    localStorage.removeItem("novaGames");
+    renderGames();
+  }
+};
+
+/* DASHBOARD STATS */
+
+document.getElementById("projectCount").textContent =
+  String(payloads.length);
 </script>
+
 </body>
-</html>
+      </html>
+  
